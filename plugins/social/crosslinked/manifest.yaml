@@ -1,0 +1,16 @@
+name: CrossLinked
+version: "0.1.0"
+category: social
+description: Scrape LinkedIn for employee names to generate email permutations
+command: python3
+args:
+  - "{tools_dir}/crosslinked/crosslinked.py"
+  - "-f"
+  - "{target}"
+input_type: keyword
+output_format: txt
+output_parser: generic
+timeout: 300
+requires_auth: false
+homepage: https://github.com/m8sec/CrossLinked
+license: GPL-3.0

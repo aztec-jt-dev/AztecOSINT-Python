@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .neon { fill: none; stroke: #00FFFF; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; filter: url(#glow); }
+    .neon-thin { fill: none; stroke: #00FFFF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: url(#glow); opacity: 0.7; }
+  </style>
+  <rect width="256" height="256" fill="#020617"/>
+  
+  <!-- Central Eye / Lens -->
+  <circle cx="128" cy="128" r="40" class="neon"/>
+  <circle cx="128" cy="128" r="16" fill="#00FFFF" filter="url(#glow)"/>
+  
+  <!-- Digital Reticle Elements -->
+  <path d="M128 48 V 20" class="neon"/>
+  <path d="M128 236 V 208" class="neon"/>
+  <path d="M48 128 H 20" class="neon"/>
+  <path d="M236 128 H 208" class="neon"/>
+  
+  <!-- Outer Brackets -->
+  <path d="M64 48 L 48 48 L 48 64" class="neon"/>
+  <path d="M192 48 L 208 48 L 208 64" class="neon"/>
+  <path d="M64 208 L 48 208 L 48 192" class="neon"/>
+  <path d="M192 208 L 208 208 L 208 192" class="neon"/>
+  
+  <!-- Data Rings -->
+  <path d="M180 128 A 52 52 0 0 1 128 180" class="neon-thin" stroke-dasharray="20 10"/>
+  <path d="M76 128 A 52 52 0 0 1 128 76" class="neon-thin" stroke-dasharray="20 10"/>
+</svg>

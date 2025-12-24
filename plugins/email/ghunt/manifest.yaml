@@ -1,0 +1,16 @@
+name: gHunt
+version: "2.0.0"
+category: email
+description: Extract Google account information from email
+command: ghunt
+args:
+  - "email"
+  - "{target}"
+input_type: email
+output_format: txt
+output_parser: ghunt
+timeout: 120
+requires_auth: true
+auth_env_var: GHUNT_COOKIES
+homepage: https://github.com/mxrch/GHunt
+license: AGPL-3.0

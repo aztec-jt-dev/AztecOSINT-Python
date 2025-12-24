@@ -1,0 +1,20 @@
+name: Maigret
+version: "0.4.4"
+category: identity
+description: Collect user information from social networks (Sherlock fork with more features)
+command: maigret
+args:
+  - "{target}"
+  - "--pdf"
+  - "--json"
+  - "{output_dir}/{target}_maigret.json"
+  - "--folderoutput"
+  - "{output_dir}"
+input_type: username
+output_format: json
+output_parser: maigret
+timeout: 600
+requires_auth: false
+author: soxoj
+homepage: https://github.com/soxoj/maigret
+license: MIT

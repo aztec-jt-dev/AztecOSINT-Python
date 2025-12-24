@@ -1,0 +1,17 @@
+name: h8mail
+version: "2.5.6"
+category: email
+description: Email OSINT & Password breach hunting
+command: h8mail
+args:
+  - "-t"
+  - "{target}"
+  - "--json"
+  - "{output_dir}/{target}_h8mail.json"
+input_type: email
+output_format: json
+output_parser: h8mail
+timeout: 180
+requires_auth: false
+homepage: https://github.com/khast3x/h8mail
+license: BSD-3

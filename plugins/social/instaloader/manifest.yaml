@@ -1,0 +1,17 @@
+name: Instaloader
+version: "4.10"
+category: social
+description: Download Instagram pictures, profiles, and metadata
+command: instaloader
+args:
+  - "profile"
+  - "{target}"
+  - "--dirname-pattern"
+  - "{output_dir}/{target}_instagram"
+input_type: username
+output_format: json
+output_parser: instaloader
+timeout: 600
+requires_auth: false
+homepage: https://instaloader.github.io/
+license: MIT

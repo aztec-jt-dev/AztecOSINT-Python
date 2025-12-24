@@ -1,0 +1,16 @@
+name: Gallery-DL
+version: "1.26"
+category: social
+description: Download images and videos from social media and image hosting sites
+command: gallery-dl
+args:
+  - "{target}"
+  - "--dest"
+  - "{output_dir}"
+input_type: url
+output_format: unknown
+output_parser: generic
+timeout: 600
+requires_auth: false
+homepage: https://github.com/mikf/gallery-dl
+license: GPL-2.0

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexusGraph</title>
+    <style> body { margin: 0; overflow: hidden; background-color: #0f172a; } </style>
+    <!-- Use local or CDN versions. Ideally local for offline app, but using CDN for prototype simplicity -->
+    <script src="https://unpkg.com/three"></script>
+    <script src="https://unpkg.com/3d-force-graph"></script>
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+</head>
+<body>
+    <div id="3d-graph"></div>
+    
+    <div id="controls" style="position: absolute; top: 10px; left: 10px; color: white; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px;">
+        <label>Time Travel: <span id="time-val">Present</span></label><br>
+        <input type="range" id="time-slider" min="0" max="100" value="100" style="width: 200px;">
+    </div>
+
+    <script>
+        // Initialize Graph
+        const Graph = ForceGraph3D()
+            (document.getElementById('3d-graph'))
+            .graphData({ nodes: [], links: [] })
+            .nodeLabel('id')
+            .nodeAutoColorBy('group')
+            .backgroundColor('#0f172a')
+            .onNodeClick(node => {
+                // Focus on node
+                const distance = 40;
+                const distRatio = 1 + distance/Math.hypot(node.x, node.y, node.z);
+                
+                Graph.cameraPosition(
+                    { x: node.x * distRatio, y: node.y * distRatio, z: node.z * distRatio }, // new position
+                    node, // lookAt ({ x, y, z })
+                    3000  // ms transition duration
+                );
+                
+                // Signal Python to expand
+                if (window.bridge) {
+                    window.bridge.expand_node(node.id);
+                }
+            })
+            .onNodeRightClick((node, event) => {
+                 // Prevent context menu
+                 // Signal Python for context menu
+                 // We need screen coordinates or logical. 
+                 // QWebEngine's context menu handler works better with native events using QWebChannel?
+                 // Actually simpler: Send just ID, Python calculates position of mouse cursor which triggered this.
+                 if (window.bridge) {
+                     window.bridge.context_menu(node.id);
+                 }
+            });
+
+        // Setup QWebChannel
+        new QWebChannel(qt.webChannelTransport, function (channel) {
+            window.bridge = channel.objects.bridge;
+            
+            // Expose update function to Python
+            window.updateGraph = function(data) {
+                // data = { nodes: [...], links: [...] }
+                // Merge or replace? For now replace.
+                Graph.graphData(data);
+            };
+            
+            window.bridge.on_graph_ready();
+        });
+
+        // Time Travel Logic (client-side filter for smoothness)
+        let fullData = { nodes: [], links: [] };
+        
+        document.getElementById('time-slider').addEventListener('input', (e) => {
+             const val = e.target.value;
+             document.getElementById('time-val').innerText = val + "%";
+             // Filtering logic would happen here if we had timeline data
+        });
+
+    </script>
+</body>
+</html>

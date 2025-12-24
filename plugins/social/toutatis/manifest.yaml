@@ -1,0 +1,17 @@
+name: Toutatis
+version: "1.0.0"
+category: social
+description: Extract Instagram profile data via session ID
+command: python3
+args:
+  - "{tools_dir}/toutatis/toutatis.py"
+  - "-u"
+  - "{target}"
+input_type: username
+output_format: json
+output_parser: toutatis
+timeout: 120
+requires_auth: true
+auth_env_var: INSTAGRAM_SESSION_ID
+homepage: https://github.com/megadose/toutatis
+license: GPL-3.0

@@ -1,0 +1,19 @@
+name: Shodan
+version: "1.28.0"
+category: infrastructure
+description: Search engine for Internet-connected devices
+command: shodan
+args:
+  - "download"
+  - "--limit"
+  - "10"
+  - "{output_dir}/{target}_shodan.json"
+  - "{target}"
+input_type: keyword
+output_format: json
+output_parser: shodan
+timeout: 120
+requires_auth: true
+auth_env_var: SHODAN_API_KEY
+homepage: https://www.shodan.io/
+license: Proprietary

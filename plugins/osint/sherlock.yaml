@@ -1,0 +1,28 @@
+name: sherlock
+version: "0.14.0"
+category: Individual
+description: "Find usernames across many social networks."
+author: "sherlock-project"
+homepage: "https://github.com/sherlock-project/sherlock"
+license: "MIT"
+enabled: true
+
+command: python3
+args:
+  - "sherlock/sherlock.py"
+input_type: custom
+output_format: txt
+output_parser: generic
+timeout: 600
+execution_mode: kitty
+working_dir: "tools/Individual/sherlock"
+
+requires_auth: false
+dependencies:
+  - requests
+  - beautifulsoup4
+  - tqdm
+
+install:
+  type: pip
+  command: "pip install -r requirements.txt"

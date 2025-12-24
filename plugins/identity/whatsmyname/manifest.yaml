@@ -1,0 +1,16 @@
+name: WhatsMyName
+version: "1.0.0"
+category: identity
+description: Enumerate usernames across many websites
+command: python3
+args:
+  - "{tools_dir}/whatsmyname/whatsmyname.py"
+  - "-u"
+  - "{target}"
+input_type: username
+output_format: txt
+output_parser: generic
+timeout: 300
+requires_auth: false
+homepage: https://github.com/WebBreacher/WhatsMyName
+license: MIT

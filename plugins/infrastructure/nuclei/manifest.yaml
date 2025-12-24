@@ -1,0 +1,18 @@
+name: Nuclei
+version: "3.1.0"
+category: infrastructure
+description: Fast and customizable vulnerability scanner
+command: nuclei
+args:
+  - "-u"
+  - "{target}"
+  - "-json"
+  - "-o"
+  - "{output_dir}/{target}_nuclei.json"
+input_type: url
+output_format: json
+output_parser: nuclei
+timeout: 600
+requires_auth: false
+homepage: https://github.com/projectdiscovery/nuclei
+license: MIT

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus_osint"
+version = "0.1.0"
+description = "Intelligence Dashboard for Linux"
+authors = [{name = "Aztec", email = "aztec@example.com"}]
+dependencies = [
+    "PySide6",
+    "pymongo",
+    "python-dotenv",
+    "qasync",
+    "pytesseract",
+    "exifread",
+    "Pillow",
+    "socialscan",
+    "instaloader",
+    "gallery-dl",
+    "dnstwist",
+    "pymeta3",
+    "sherlock-project",
+    "maigret",
+    "holehe",
+    "h8mail",
+    "ignorant",
+    "reportlab",
+    "markdown"
+]
+requires-python = ">=3.10"
+
+[project.scripts]
+nexus-osint = "nexus_osint.app:main"
+
+[tool.setuptools]
+packages = ["nexus_osint"]
+
+[tool.pytest.ini_options]
+markers = [
+    "e2e: end-to-end tests",
+]

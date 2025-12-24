@@ -1,0 +1,16 @@
+name: SocialScan
+version: "2.0.0"
+category: identity
+description: Check email and username usage on online platforms
+command: socialscan
+args:
+  - "{target}"
+  - "--json"
+  - "{output_dir}/{target}_socialscan.json"
+input_type: username
+output_format: json
+output_parser: socialscan
+timeout: 120
+requires_auth: false
+homepage: https://github.com/iojw/socialscan
+license: MIT

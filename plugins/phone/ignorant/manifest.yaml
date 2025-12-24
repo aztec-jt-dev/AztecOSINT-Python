@@ -1,0 +1,14 @@
+name: Ignorant
+version: "0.1.0"
+category: phone
+description: Check if phone number is used on Snapchat and Instagram
+command: ignorant
+args:
+  - "{target}"
+input_type: phone
+output_format: txt
+output_parser: generic
+timeout: 60
+requires_auth: false
+homepage: https://github.com/megadose/ignorant
+license: GPL-3.0

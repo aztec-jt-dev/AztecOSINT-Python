@@ -1,0 +1,18 @@
+name: Holehe
+version: "1.61"
+category: identity
+description: Check if email is used on various websites
+command: holehe
+args:
+  - "{target}"
+  - "--only-used"
+  - "--csv"
+  - "{output_dir}/{target}_holehe.csv"
+input_type: email
+output_format: csv
+output_parser: holehe
+timeout: 180
+requires_auth: false
+author: megadose
+homepage: https://github.com/megadose/holehe
+license: GPL-3.0

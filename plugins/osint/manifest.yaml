@@ -1,0 +1,94 @@
+name: ClatScope
+version: "1.0.0"
+category: osint
+description: "ClatScope Info Tool – The most versatile OSINT utility with 70+ features including IP geolocation, Deep Account Search (250+ sites), DNS, WHOIS, phone lookup, email breaches, and much more."
+author: "Joshua M Clatney (Clats97)"
+homepage: "https://github.com/Clats97/ClatScope"
+license: "Proprietary"
+enabled: true
+
+# Execution
+command: python
+args:
+  - "ClatScope Info Tool (1.21).py"
+input_type: custom
+output_format: txt
+output_parser: generic
+timeout: 600
+execution_mode: kitty
+working_dir: "/home/aztec/Documents/Apps/AztecOSINT/plugins/osint/clatscope_src"
+
+# Requirements
+requires_auth: false
+dependencies:
+  - requests
+  - urllib3
+  - pystyle
+  - tqdm
+  - phonenumbers
+  - dnspython
+  - email_validator
+  - beautifulsoup4
+  - lxml
+  - python-whois
+  - Pillow
+  - PyPDF2
+  - openpyxl
+  - python-docx
+  - python-pptx
+  - mutagen
+  - tinytag
+  - argon2-cffi
+  - passlib
+
+# Installation
+install:
+  type: git
+  url: https://github.com/Clats97/ClatScope.git
+  branch: main
+
+# Help & Quick Commands
+help_text: |
+  ClatScope Info Tool - 70+ OSINT Features
+  ==========================================
+  
+  FEATURES:
+  1.  IP Address Search – Geolocation, ISP, Google Maps link
+  2.  Deep Account Search – Checks 250+ websites for username
+  3.  Phone Number Parsing – Validates, carrier, region
+  4.  DNS Record Search – A, CNAME, MX, NS records
+  5.  Email MX Search – Verify email server configuration
+  6.  Person Name Search – Public details lookup
+  7.  Reverse DNS Search – PTR records
+  8.  Email Header Search – Extract originating IPs
+  9.  Email Breach Search – Have I Been Pwned check
+  10. WHOIS Search – Domain registration details
+  11. Password Analyzer – Strength rating
+  12. Username Search – Alternative methodology
+  13. Reverse Phone Search – Search engine extraction
+  14. SSL Search – Certificate details
+  15. Web Crawler Search – robots.txt, sitemap.xml
+  16. DNSBL Search – Blacklist check
+  17. Web Metadata Search – Meta tags extraction
+  18. Travel Risk Search – 40-parameter assessment
+  19. Botometer Search – Twitter bot detection
+  20. Business Search – Company verification
+  ... and 50+ more features!
+  
+  USAGE:
+  Run in Kitty terminal for interactive menu navigation.
+  Select option numbers to perform specific searches.
+  
+  API KEYS (Optional):
+  - Perplexity
+  - Have I Been Pwned
+  - Hunter.io
+  - Hudson Rock
+  - VirusTotal
+  - RapidAPI
+
+help_commands:
+  - pattern: "python clatscope.py"
+    description: "Launch Interactive Menu"
+  - pattern: "python clatscope.py --help"
+    description: "Show Help"

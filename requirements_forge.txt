@@ -1,0 +1,18 @@
+# Identity Forge & Image Triage Requirements
+
+# Scraping & Automation
+scrapy==2.11.0
+scrapy-playwright==0.0.27
+playwright==1.40.0
+scrapy-user-agents==0.1.1
+
+# Async HTTP
+aiohttp==3.9.1
+
+# Image Processing
+Pillow==10.1.0
+
+# Already included in requirements_twin.txt:
+# google-generativeai
+# motor
+# pydantic

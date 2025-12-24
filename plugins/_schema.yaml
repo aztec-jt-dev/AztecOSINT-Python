@@ -1,0 +1,41 @@
+# NexusOSINT Plugin Manifest Schema
+# All plugin manifests must conform to this structure
+
+# Required Fields:
+#   name: string - Human-readable tool name
+#   version: string - Tool version (semver preferred)
+#   category: string - One of: identity, social, infrastructure, email, phone, active
+#   command: string - CLI command to execute
+#   args: array - Command arguments with placeholders: {target}, {output_dir}
+#   input_type: string - One of: username, email, phone, domain, ip, url, name, keyword, custom
+
+# Optional Fields:
+#   description: string - Tool description
+#   output_format: string - One of: json, csv, txt, xml, html (default: unknown)
+#   output_parser: string - Parser name for auto-ingestion (default: generic)
+#   timeout: integer - Execution timeout in seconds (default: 300)
+#   requires_auth: boolean - Whether tool needs API key (default: false)
+#   auth_env_var: string - Environment variable for auth (if requires_auth)
+#   working_dir: string - Working directory for execution
+#   execution_mode: string - Execution mode preference (kitty | embedded | both). Default: both
+#   help_commands: array - Custom help commands for the helper panel (each item has 'pattern' and 'description')
+#   enabled: boolean - Whether plugin is active (default: true)
+#   author: string - Plugin author
+#   homepage: string - Tool homepage URL
+#   license: string - Tool license
+
+# Example:
+# name: Sherlock
+# version: "0.14.4"
+# category: identity
+# description: Hunt down social media accounts by username
+# command: sherlock
+# args:
+#   - "{target}"
+#   - "--output"
+#   - "{output_dir}/{target}_sherlock.txt"
+# input_type: username
+# output_format: txt
+# output_parser: sherlock
+# timeout: 300
+# requires_auth: false

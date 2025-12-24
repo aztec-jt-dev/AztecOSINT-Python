@@ -1,0 +1,17 @@
+name: Sherlock
+version: "0.14.4"
+category: identity
+description: Hunt down social media accounts by username across 400+ sites
+command: sherlock
+args:
+  - "{target}"
+  - "--output"
+  - "{output_dir}/{target}_sherlock.txt"
+input_type: username
+output_format: txt
+output_parser: sherlock
+timeout: 300
+requires_auth: false
+author: Sherlock Project
+homepage: https://github.com/sherlock-project/sherlock
+license: MIT

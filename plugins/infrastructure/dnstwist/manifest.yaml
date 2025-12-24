@@ -1,0 +1,18 @@
+name: DNSTwist
+version: "20231201"
+category: infrastructure
+description: Find lookalike domains (typosquatting, homograph attacks)
+command: dnstwist
+args:
+  - "{target}"
+  - "--format"
+  - "json"
+  - "--output"
+  - "{output_dir}/{target}_dnstwist.json"
+input_type: domain
+output_format: json
+output_parser: dnstwist
+timeout: 300
+requires_auth: false
+homepage: https://github.com/elceef/dnstwist
+license: Apache-2.0

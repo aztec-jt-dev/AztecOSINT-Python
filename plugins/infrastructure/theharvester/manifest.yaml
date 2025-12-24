@@ -1,0 +1,19 @@
+name: theHarvester
+version: "4.4.4"
+category: infrastructure
+description: E-mails, subdomains and names Harvester
+command: theHarvester
+args:
+  - "-d"
+  - "{target}"
+  - "-b"
+  - "all"
+  - "-f"
+  - "{output_dir}/{target}_theharvester"
+input_type: domain
+output_format: xml
+output_parser: theharvester
+timeout: 600
+requires_auth: false
+homepage: https://github.com/laramies/theHarvester
+license: GPL-2.0

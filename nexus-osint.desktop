@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NexusOSINT
+GenericName=OSINT Investigation Platform
+Comment=Advanced OSINT investigation platform with AI-powered analysis
+Exec=/usr/bin/python3 /home/aztec/Documents/Apps/AztecOSINT/run.py
+Icon=/home/aztec/Documents/Apps/AztecOSINT/assets/nexus_icon.png
+Terminal=false
+Categories=Development;Security;Network;
+Keywords=osint;investigation;intelligence;security;
+StartupNotify=true
+StartupWMClass=NexusOSINT

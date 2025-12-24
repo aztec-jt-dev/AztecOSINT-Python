@@ -1,0 +1,29 @@
+name: theHarvester
+version: "4.5.0"
+category: Individual
+description: "Gather emails, subdomains, hosts, virtual hosts, open ports, banners from public sources."
+author: "theHarvester project"
+homepage: "https://github.com/laramies/theHarvester"
+license: "GPL-3.0"
+enabled: true
+
+command: python3
+args:
+  - "theHarvester.py"
+input_type: custom
+output_format: txt
+output_parser: generic
+timeout: 600
+execution_mode: kitty
+working_dir: "tools/Individual/theHarvester"
+
+requires_auth: false
+dependencies:
+  - requests
+  - beautifulsoup4
+  - lxml
+  - dnspython
+
+install:
+  type: pip
+  command: "pip install -r requirements.txt"
